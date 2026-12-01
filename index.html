@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="東京ディズニーリゾートから、浦安の昔と海辺の公園まで。千葉県浦安市で出会える3つのスポットをご紹介します。"
+    />
+    <meta name="theme-color" content="#f6f5f0" />
+    <title>浦安さんぽ — 海辺のまちをめぐる旅</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17383d;
+        --muted: #647779;
+        --paper: #f6f5f0;
+        --teal: #176f70;
+        --coral: #e78369;
+        --line: rgba(23, 56, 61, 0.14);
+        --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+        --sans: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .site-header {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        left: 0;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 7.2%;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-family: var(--serif);
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        font-family: var(--sans);
+        font-size: 15px;
+      }
+
+      .site-nav {
+        display: flex;
+        gap: 34px;
+        align-items: center;
+      }
+
+      .site-nav a {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+      }
+
+      .site-nav a:hover,
+      .text-link:hover {
+        color: var(--coral);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: 710px;
+        overflow: hidden;
+        align-items: center;
+        grid-template-columns: 1fr 1fr;
+        padding: 130px 7.2% 88px;
+        background:
+          radial-gradient(ellipse at 82% 83%, rgba(245, 200, 156, 0.72), transparent 25%),
+          linear-gradient(155deg, #e1efec 0%, #d1e8e4 48%, #c5e0dc 100%);
+      }
+
+      .hero::after {
+        position: absolute;
+        right: -9%;
+        bottom: -174px;
+        width: 72%;
+        height: 300px;
+        border-radius: 50% 50% 0 0;
+        background: rgba(255, 255, 255, 0.34);
+        content: "";
+        transform: rotate(-7deg);
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 550px;
+        padding-bottom: 20px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 25px;
+        color: var(--teal);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+      }
+
+      .eyebrow::before {
+        width: 32px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .hero h1 {
+        margin-bottom: 23px;
+        font-family: var(--serif);
+        font-size: clamp(42px, 5.4vw, 72px);
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        line-height: 1.48;
+      }
+
+      .hero h1 span {
+        display: block;
+        color: var(--teal);
+      }
+
+      .hero-lead {
+        max-width: 410px;
+        margin-bottom: 33px;
+        color: #486367;
+        font-size: 14px;
+        letter-spacing: 0.07em;
+        line-height: 2.1;
+      }
+
+      .hero-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 22px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--ink);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+      }
+
+      .hero-link span {
+        font-size: 18px;
+        transition: transform 180ms ease;
+      }
+
+      .hero-link:hover span {
+        transform: translateX(4px);
+      }
+
+      .hero-art {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 590px);
+        justify-self: end;
+        filter: drop-shadow(0 26px 24px rgba(32, 83, 82, 0.1));
+      }
+
+      .hero-art svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .hero-note {
+        position: absolute;
+        right: 7.2%;
+        bottom: 40px;
+        z-index: 1;
+        color: #4a7375;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        writing-mode: vertical-rl;
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 10%;
+        align-items: start;
+        padding: 115px 12% 105px;
+      }
+
+      .section-label {
+        margin-bottom: 18px;
+        color: var(--coral);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+      }
+
+      .intro h2 {
+        margin-bottom: 0;
+        font-family: var(--serif);
+        font-size: clamp(28px, 3.2vw, 42px);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        line-height: 1.6;
+      }
+
+      .intro-copy {
+        max-width: 540px;
+        padding-top: 32px;
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        line-height: 2.2;
+      }
+
+      .places {
+        padding: 90px 7.2% 118px;
+        background: #eeefea;
+      }
+
+      .places-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        margin-bottom: 44px;
+      }
+
+      .places-heading h2 {
+        margin-bottom: 0;
+        font-family: var(--serif);
+        font-size: clamp(30px, 4vw, 46px);
+        font-weight: 500;
+        letter-spacing: 0.1em;
+      }
+
+      .places-heading > p {
+        margin: 0 0 7px;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.15em;
+      }
+
+      .place-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .place-card {
+        min-width: 0;
+      }
+
+      .place-art {
+        position: relative;
+        display: grid;
+        height: 275px;
+        overflow: hidden;
+        place-items: center;
+      }
+
+      .place-art svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .place-art--maihama {
+        background: #dcebe5;
+      }
+
+      .place-art--museum {
+        background: #efe3d5;
+      }
+
+      .place-art--park {
+        background: #dce9df;
+      }
+
+      .place-number {
+        position: absolute;
+        top: 17px;
+        left: 19px;
+        color: rgba(23, 56, 61, 0.7);
+        font-family: var(--serif);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+
+      .place-body {
+        padding: 24px 4px 0;
+      }
+
+      .place-category {
+        margin-bottom: 11px;
+        color: var(--teal);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+      }
+
+      .place-body h3 {
+        margin-bottom: 12px;
+        font-family: var(--serif);
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+      }
+
+      .place-body > p:not(.place-category) {
+        min-height: 76px;
+        margin-bottom: 18px;
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        line-height: 1.95;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+        transition: color 180ms ease;
+      }
+
+      .text-link span {
+        font-size: 16px;
+      }
+
+      .daytrip {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 12%;
+        align-items: center;
+        padding: 100px 12%;
+      }
+
+      .daytrip h2 {
+        margin-bottom: 18px;
+        font-family: var(--serif);
+        font-size: clamp(28px, 3.4vw, 40px);
+        font-weight: 500;
+        letter-spacing: 0.09em;
+        line-height: 1.55;
+      }
+
+      .daytrip-copy {
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        line-height: 2;
+      }
+
+      .route {
+        padding: 29px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .route-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 11px 0;
+      }
+
+      .route-row span:first-child {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+      }
+
+      .route-row span:last-child {
+        color: var(--muted);
+        font-size: 11px;
+        text-align: right;
+      }
+
+      .route-footnote {
+        margin: 13px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.8;
+      }
+
+      .site-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px 7.2%;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+      }
+
+      .site-footer a {
+        text-decoration: none;
+      }
+
+      @media (max-width: 800px) {
+        .site-header {
+          padding: 22px 6%;
+        }
+
+        .hero {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 140px 8% 82px;
+        }
+
+        .hero-copy {
+          max-width: 620px;
+        }
+
+        .hero-art {
+          width: min(82%, 500px);
+          margin: 0 auto;
+          justify-self: center;
+        }
+
+        .hero-note {
+          right: 5%;
+          bottom: 30px;
+        }
+
+        .intro,
+        .daytrip {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 78px 9%;
+        }
+
+        .intro-copy {
+          padding-top: 0;
+        }
+
+        .places {
+          padding: 76px 7% 84px;
+        }
+
+        .place-grid {
+          grid-template-columns: 1fr;
+          gap: 44px;
+        }
+
+        .place-art {
+          height: clamp(230px, 54vw, 360px);
+        }
+
+        .place-body > p:not(.place-category) {
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .site-header {
+          align-items: flex-start;
+          padding: 19px 6%;
+        }
+
+        .brand {
+          font-size: 16px;
+        }
+
+        .brand-mark {
+          width: 30px;
+          height: 30px;
+        }
+
+        .site-nav {
+          gap: 14px;
+          padding-top: 8px;
+        }
+
+        .site-nav a {
+          font-size: 10px;
+          letter-spacing: 0.04em;
+        }
+
+        .hero {
+          padding: 126px 7% 75px;
+        }
+
+        .hero h1 {
+          font-size: 43px;
+        }
+
+        .hero-lead {
+          font-size: 12px;
+        }
+
+        .places-heading {
+          display: block;
+        }
+
+        .places-heading > p {
+          margin-top: 12px;
+        }
+
+        .site-footer {
+          gap: 18px;
+          align-items: flex-start;
+          padding: 23px 7%;
+          line-height: 1.8;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="浦安さんぽ ホーム">
+        <span class="brand-mark" aria-hidden="true">浦</span>
+        <span>浦安さんぽ</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="#places">スポット</a>
+        <a href="#access">アクセス</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">CHIBA · URAYASU</p>
+          <h1 id="hero-title">海辺のまちへ、<span>寄り道しよう。</span></h1>
+          <p class="hero-lead">
+            きらめくリゾートも、懐かしい路地も、ひらけた海辺も。<br />
+            いつもと少し違う浦安の景色に会いに行きませんか。
+          </p>
+          <a class="hero-link" href="#places">浦安の3つの楽しみ方 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 620 440" role="img">
+            <defs>
+              <linearGradient id="hero-sky" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#f8dfc7" />
+                <stop offset="1" stop-color="#d8e9df" />
+              </linearGradient>
+              <linearGradient id="hero-water" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#83bbb2" />
+                <stop offset="1" stop-color="#538e8b" />
+              </linearGradient>
+            </defs>
+            <path d="M0 0h620v440H0z" fill="url(#hero-sky)" />
+            <circle cx="481" cy="91" r="43" fill="#f3b38f" opacity=".92" />
+            <path d="M0 239c86-28 158-28 238 0s150 28 228 0 111-28 154-14v82H0z" fill="#a8c9b9" />
+            <path d="M40 266h50v-44h13v44h31v-72h33v72h29v-38h17v38h35v-91h43v91h27v-55h24v55h27v-77h38v77h24v-43h20v43h59" fill="#e9ddc9" />
+            <path d="M142 194v-30h33v30m-38-30 21-20 21 20m110 31v-39h43v39m-48-39 26-24 27 24m53 39v-28h39v28m-43-28 23-19 24 19" fill="#d5aa87" />
+            <path d="M103 265v-45h34v45m-26-45v-20h18v20m-26 65h44" fill="#d8b28e" />
+            <path d="M0 286c86-5 160 1 232 0s158-8 230-2 109 1 158-3v40H0z" fill="#d9c7a6" />
+            <path d="M0 319h620v121H0z" fill="url(#hero-water)" />
+            <path d="M0 322c117-10 202 7 300 0s198-10 320-1" fill="none" stroke="#eff0d9" stroke-width="5" opacity=".8" />
+            <path d="M15 351c49-8 81-8 125 0m84 17c54-9 91-8 141 1m87-19c49-8 82-8 126 0m-502 50c42-6 68-6 105 0m105 11c49-7 81-7 124 0m111-16c37-5 60-5 94 0" fill="none" stroke="#c3e1d3" stroke-width="3" stroke-linecap="round" opacity=".85" />
+            <path d="M92 283v34m0-23h435m-394 0v23m84-23v23m84-23v23m84-23v23m84-23v23" fill="none" stroke="#f6f0df" stroke-width="3" opacity=".92" />
+            <path d="M53 287c7-21 19-33 35-36m457 32c8-20 19-31 34-34" fill="none" stroke="#527c69" stroke-width="5" stroke-linecap="round" />
+            <circle cx="88" cy="247" r="17" fill="#799978" />
+            <circle cx="548" cy="243" r="19" fill="#799978" />
+            <path d="M379 119c12-12 23-13 34-4-12 11-22 12-34 4zm-21-9c-10-11-20-12-29-4 10 10 20 11 29 4z" fill="#fff8e9" />
+          </svg>
+        </div>
+        <span class="hero-note">TOKYO BAY · A DAY IN URAYASU</span>
+      </section>
+
+      <section class="intro" aria-labelledby="intro-title">
+        <div>
+          <p class="section-label">A LITTLE GUIDE</p>
+          <h2 id="intro-title">海と、物語と、<br />まちの記憶。</h2>
+        </div>
+        <p class="intro-copy">
+          東京湾に面した浦安市には、華やかなレジャーだけではない表情があります。
+          昔の漁師町の暮らしにふれたり、潮風のなかでひと休みしたり。
+          気分に合わせてめぐれる3つのスポットを集めました。
+        </p>
+      </section>
+
+      <section class="places" id="places" aria-labelledby="places-title">
+        <div class="places-heading">
+          <div>
+            <p class="section-label">THREE PLACES</p>
+            <h2 id="places-title">浦安を楽しむ、3つの場所</h2>
+          </div>
+          <p>気になる景色から、今日の行き先を。</p>
+        </div>
+
+        <div class="place-grid">
+          <article class="place-card">
+            <div class="place-art place-art--maihama">
+              <span class="place-number">01 / MAIHAMA</span>
+              <svg viewBox="0 0 420 275" aria-hidden="true">
+                <defs>
+                  <linearGradient id="maihama-sky" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#c8e3dc" />
+                    <stop offset="1" stop-color="#f0e5d1" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 0h420v275H0z" fill="url(#maihama-sky)" />
+                <circle cx="336" cy="58" r="24" fill="#edb28d" />
+                <path d="M0 147c74-14 130-12 204 0s141 12 216-2v47H0z" fill="#9ec9bd" />
+                <path d="M28 181V99h44v82m-37-82V73h30v26m11 82V120h49v61m8 0V82h54v99m-47-99V58h39v24m21 99v-57h48v57m7 0V75h52v106m-44-106V55h36v20m20 106v-68h57v68m8 0v-46h38v46" fill="#f3e9d8" />
+                <path d="M39 116h21m-21 17h21m-21 17h21m-21 17h21m31-29h41m-41 17h41m-41 17h41m21-63h46m-46 17h46m-46 17h46m-46 17h46m25-31h40m-40 17h40m-40 17h40m22-71h44m-44 17h44m-44 17h44m-44 17h44m18-47h47m-47 17h47m-47 17h47" stroke="#a9beb1" stroke-width="3" />
+                <path d="M0 185h420" stroke="#bb8e70" stroke-width="5" />
+                <path d="M0 195c74-9 142-8 214 0s138 8 206-1v22H0z" fill="#d8c6a5" />
+                <path d="M0 217h420v58H0z" fill="#73aaa2" />
+                <path d="M0 219c90-7 163 7 242 0s121-7 178-1" fill="none" stroke="#f5efd9" stroke-width="4" />
+                <path d="M30 240c33-5 55-5 85 0m93 16c37-6 62-6 96 0m47-17c24-4 40-4 63 0" fill="none" stroke="#c7e2d5" stroke-width="3" stroke-linecap="round" />
+                <path d="M86 147h254" fill="none" stroke="#6b8c7c" stroke-width="4" />
+                <path d="M108 143v18h42v-18m9 0v18h42v-18m9 0v18h42v-18m9 0v18h42v-18m9 0v18h31v-18" fill="#e9a47f" stroke="#f7ead7" stroke-width="2" />
+                <path d="M108 140h223" stroke="#f7ead7" stroke-width="5" stroke-linecap="round" />
+                <path d="M24 205c6-18 16-27 29-29m322 27c6-16 15-25 27-27" fill="none" stroke="#658a69" stroke-width="5" stroke-linecap="round" />
+                <circle cx="52" cy="179" r="13" fill="#82a17c" />
+                <circle cx="373" cy="177" r="14" fill="#82a17c" />
+              </svg>
+            </div>
+            <div class="place-body">
+              <p class="place-category">夢のリゾート</p>
+              <h3>舞浜エリア</h3>
+              <p>
+                東京ディズニーリゾートをはじめ、ホテルや商業施設が集まる舞浜。
+                一日たっぷり遊びたい日にぴったりのエリアです。
+              </p>
+              <a class="text-link" href="https://www.tokyodisneyresort.jp/" target="_blank" rel="noreferrer">
+                公式サイトを見る <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-art place-art--museum">
+              <span class="place-number">02 / OLD URAYASU</span>
+              <svg viewBox="0 0 420 275" aria-hidden="true">
+                <defs>
+                  <linearGradient id="oldtown-sky" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#f3dfc9" />
+                    <stop offset="1" stop-color="#e7cdb0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 0h420v275H0z" fill="url(#oldtown-sky)" />
+                <circle cx="332" cy="53" r="22" fill="#e5a47f" />
+                <path d="M0 204c68-10 139-9 210 0s143 9 210-1v72H0z" fill="#b99b78" />
+                <path d="M0 228c92-8 158-8 238 0s127 6 182 0v47H0z" fill="#d5b895" />
+                <path d="M71 196V99h278v97z" fill="#f4e8d4" stroke="#95624d" stroke-width="4" />
+                <path d="M54 101 210 42l156 59v15H54z" fill="#a65f4e" />
+                <path d="M68 100 210 49l142 51" fill="none" stroke="#cb8a68" stroke-width="5" />
+                <path d="M88 116h244v14H88z" fill="#c69a72" />
+                <path d="M92 137v59m44-59v59m45-59v59m59-59v59m45-59v59m42-59v59" stroke="#95624d" stroke-width="5" />
+                <path d="M192 196v-38c0-12 8-20 18-20s18 8 18 20v38" fill="#90aa9b" stroke="#95624d" stroke-width="4" />
+                <path d="M191 158h38m-137-7h42m164 0h36" stroke="#95624d" stroke-width="3" />
+                <path d="M72 196h277" stroke="#704e40" stroke-width="5" />
+                <path d="M180 169h61v27h-61z" fill="#bd7659" />
+                <path d="M187 169v27m9-27v27m9-27v27m9-27v27m9-27v27m9-27v27" stroke="#f2ddc2" stroke-width="2" />
+                <path d="M51 211c7-26 19-38 36-40m260 38c8-24 20-35 37-38" fill="none" stroke="#658264" stroke-width="6" stroke-linecap="round" />
+                <circle cx="88" cy="169" r="17" fill="#789576" />
+                <circle cx="350" cy="165" r="20" fill="#789576" />
+                <path d="M38 228h344" stroke="#ead7bd" stroke-width="3" />
+                <path d="M119 216v10m182-10v10" stroke="#996b50" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="place-body">
+              <p class="place-category">まちの記憶をたどる</p>
+              <h3>浦安市郷土博物館</h3>
+              <p>
+                漁師町として栄えた浦安の歴史や暮らしを紹介。
+                昔の街並みを再現した屋外展示も見どころです。
+              </p>
+              <a
+                class="text-link"
+                href="https://www.city.urayasu.lg.jp/kanko/kyodo/index.html"
+                target="_blank"
+                rel="noreferrer"
+              >
+                施設情報を見る <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-art place-art--park">
+              <span class="place-number">03 / BY THE SEA</span>
+              <svg viewBox="0 0 420 275" aria-hidden="true">
+                <defs>
+                  <linearGradient id="park-sky" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#cfe5db" />
+                    <stop offset="1" stop-color="#e8e4ca" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 0h420v275H0z" fill="url(#park-sky)" />
+                <circle cx="330" cy="54" r="25" fill="#efb48c" />
+                <path d="M0 132c72-12 123-10 192 0s141 11 228-3v56H0z" fill="#8dbdb2" />
+                <path d="M0 155h420v44H0z" fill="#6fa9a2" />
+                <path d="M0 159c66-6 120 4 185 0s145-8 235 1" fill="none" stroke="#d7e8d7" stroke-width="3" />
+                <path d="M27 137v-22h14v22m-19-22 12-10 13 10m286 25v-31h18v31m-23-31 14-13 15 13" fill="#d9c8ac" stroke="#9d927d" stroke-width="2" />
+                <path d="M0 196c81-8 151-7 221 0s130 8 199-1v80H0z" fill="#91a980" />
+                <path d="M0 206c89-8 158-7 239 0s119 6 181 0v21c-69 7-134 5-204-1s-140-8-216 0z" fill="#e6d3ae" />
+                <path d="M0 229c77-9 153-8 225 0s132 8 195-1v47H0z" fill="#789573" />
+                <path d="M77 226v-57m0 22-28-20m28 10 24-24m-25 48 28-17m-28 4-24-17" fill="none" stroke="#765e48" stroke-width="6" stroke-linecap="round" />
+                <path d="M77 182c-29-1-42-13-39-35 24-6 39 6 39 35zm3-6c-3-26 8-41 30-43 10 22 0 38-30 43zm-5-9c-21-14-25-31-12-49 23 6 29 22 12 49zm1 0c13-23 29-28 48-16-5 23-21 29-48 16z" fill="#6f956e" />
+                <path d="M283 226v-27h20v27m-13-27v-16h7v16m47 27v-20h16v20" fill="#efe3cf" stroke="#b48368" stroke-width="2" />
+                <path d="M279 199l14-12 14 12m39 7 10-9 11 9" fill="none" stroke="#b48368" stroke-width="3" stroke-linejoin="round" />
+                <path d="M34 249c45-6 75-6 114 0m108 9c43-6 75-6 113 0" fill="none" stroke="#d7e4c5" stroke-width="3" stroke-linecap="round" />
+                <path d="M0 231c73-8 150-7 224 0s133 7 196 0" fill="none" stroke="#f4e9d1" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="place-body">
+              <p class="place-category">潮風とひと休み</p>
+              <h3>浦安市総合公園</h3>
+              <p>
+                東京湾を望む開放的な公園。芝生広場や海辺の景色を楽しみながら、
+                ゆったり過ごせます。
+              </p>
+              <a
+                class="text-link"
+                href="https://www.city.urayasu.lg.jp/shisetsu/kouen/1005634.html"
+                target="_blank"
+                rel="noreferrer"
+              >
+                公園情報を見る <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="daytrip" id="access" aria-labelledby="access-title">
+        <div>
+          <p class="section-label">GETTING HERE</p>
+          <h2 id="access-title">東京から、<br />気軽な海辺旅。</h2>
+          <p class="daytrip-copy">
+            浦安は都心からのアクセスも便利。行き先に合わせて電車やバスを使い分けて、
+            自分らしい一日を楽しんで。
+          </p>
+        </div>
+        <div class="route" aria-label="浦安へのアクセスの目安">
+          <div class="route-row">
+            <span>東京駅 → 舞浜駅</span>
+            <span>JR京葉線で約15分</span>
+          </div>
+          <div class="route-row">
+            <span>浦安駅 → 郷土博物館</span>
+            <span>バスで「市役所前」下車</span>
+          </div>
+          <div class="route-row">
+            <span>新浦安駅 → 総合公園</span>
+            <span>バスで「総合公園」下車</span>
+          </div>
+          <p class="route-footnote">
+            所要時間や運行状況は目安です。お出かけ前に各交通機関・施設の公式情報をご確認ください。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#" aria-label="浦安さんぽ ページ上部へ">
+        <span class="brand-mark" aria-hidden="true">浦</span>
+        <span>浦安さんぽ</span>
+      </a>
+      <span>海辺のまちをめぐる、小さな旅。</span>
+    </footer>
+  </body>
+</html>
